@@ -1,0 +1,668 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fichas de revisión Nova</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una sola columna. Resumen con filtros, lista de filas desplegables y ajustes al final. Guía en un botón fijo arriba a la derecha. */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --surface-2:#eaf0f2; --ink:#14232d; --muted:#556670; --line:#d9e2e6;
+  --accent:#1f6f8b; --accent-ink:#ffffff; --accent-soft:#e2f0f5;
+  --rojo:#a8231b; --rojo-bg:#fbe8e5; --rojo-dot:#d93025;
+  --amar:#7d5200; --amar-bg:#fff0cf; --amar-dot:#e59f00;
+  --azul:#1b4f9c; --azul-bg:#e1ebfa; --azul-dot:#2f6fd6;
+  --sin:#47535d; --sin-bg:#e4e9ec; --sin-dot:#7d8a96;
+  --shadow:0 1px 2px rgba(20,35,45,.06), 0 4px 14px rgba(20,35,45,.05);
+  --scrim:rgba(12,24,32,.45);
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1519; --surface:#172027; --surface-2:#1f2a32; --ink:#e8eef2; --muted:#9bacb7; --line:#2d3a44;
+  --accent:#6bb8d6; --accent-ink:#0b1318; --accent-soft:#17303b;
+  --rojo:#ffa59d; --rojo-bg:#3a1b19; --rojo-dot:#ff6b60;
+  --amar:#f5c76f; --amar-bg:#3a2c0e; --amar-dot:#f2b134;
+  --azul:#9cc2ff; --azul-bg:#14284a; --azul-dot:#5b9bff;
+  --sin:#b8c4cd; --sin-bg:#26313a; --sin-dot:#8c9aa6;
+  --shadow:0 1px 2px rgba(0,0,0,.3); --scrim:rgba(0,0,0,.6);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1519; --surface:#172027; --surface-2:#1f2a32; --ink:#e8eef2; --muted:#9bacb7; --line:#2d3a44;
+  --accent:#6bb8d6; --accent-ink:#0b1318; --accent-soft:#17303b;
+  --rojo:#ffa59d; --rojo-bg:#3a1b19; --rojo-dot:#ff6b60;
+  --amar:#f5c76f; --amar-bg:#3a2c0e; --amar-dot:#f2b134;
+  --azul:#9cc2ff; --azul-bg:#14284a; --azul-dot:#5b9bff;
+  --sin:#b8c4cd; --sin-bg:#26313a; --sin-dot:#8c9aa6;
+  --shadow:0 1px 2px rgba(0,0,0,.3); --scrim:rgba(0,0,0,.6);
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+h1,h2,h3{font-family:var(--font-head);margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* barra superior */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);padding-block:14px 12px}
+.topbar .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar h1{min-width:0;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.topbar .sub{font-size:13px;color:var(--muted)}
+.guide-btn{white-space:nowrap;font:inherit;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 10px;border-radius:999px;
+  border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;flex:none}
+.guide-btn .q{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:inline-grid;place-items:center;font-size:14px;font-weight:700}
+.guide-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.guide-btn:hover .q{background:var(--accent-ink);color:var(--accent)}
+
+/* resumen */
+.hero{display:flex;flex-direction:column;gap:6px;padding-block:10px 4px}
+.hero h2{font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+.hero p{color:var(--muted);max-width:60ch}
+.hero .note{font-size:13.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px 16px}
+.filter{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.filter .n{font-weight:700;font-variant-numeric:tabular-nums}
+.filter[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.mark{width:10px;height:10px;display:inline-block;flex:none}
+.mark.rojo{background:var(--rojo-dot);border-radius:50%}
+.mark.amarillo{background:var(--amar-dot);border-radius:2px;transform:rotate(45deg) scale(.9)}
+.mark.azul{background:var(--azul-dot);border-radius:2px}
+.mark.sin{border:2px solid var(--sin-dot);border-radius:50%}
+.mark.todas{background:var(--muted);border-radius:50%;opacity:.6}
+.filter[aria-pressed="true"] .mark.todas{background:var(--accent-ink)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap}
+.pill .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:currentColor}
+.pill.rojo{background:var(--rojo-bg);color:var(--rojo)} .pill.rojo .dot{background:var(--rojo-dot)}
+.pill.amarillo{background:var(--amar-bg);color:var(--amar)} .pill.amarillo .dot{background:var(--amar-dot);border-radius:2px;transform:rotate(45deg) scale(.9)}
+.pill.azul{background:var(--azul-bg);color:var(--azul)} .pill.azul .dot{background:var(--azul-dot);border-radius:2px}
+.pill.sin{background:var(--sin-bg);color:var(--sin)} .pill.sin .dot{background:transparent;border:2px solid var(--sin-dot)}
+.pill.info{background:var(--surface-2);color:var(--muted)} .pill.info .dot{display:none}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+
+/* lista a la izquierda, ficha a la derecha */
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start;scroll-margin-top:80px}
+@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
+.item{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;
+  padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.item:hover{border-color:var(--accent)}
+.item[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.item .nm{font-family:var(--font-head);font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.item .ar{grid-column:1 / -1;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.item .chips{grid-column:1 / -1;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.item:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.filter:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.main{min-width:0;scroll-margin-top:80px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:flex-start;padding:20px 22px 0}
+.fhead h2{font-size:26px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.fhead .meta{color:var(--muted);font-size:14.5px}
+.panel{padding:0 22px 22px;display:flex;flex-direction:column;gap:18px}
+.panel>*:first-child{margin-top:16px}
+
+.why{display:flex;flex-direction:column;gap:8px}
+.why .head{font-weight:600}
+.why ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
+.why .nt{font-size:14px;color:var(--muted)}
+.block{display:flex;flex-direction:column;gap:8px}
+.block>h3{font-size:15px;font-weight:700}
+.note-small{font-size:13.5px;color:var(--muted)}
+ul.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat .lb{font-size:12.5px;color:var(--muted)}
+.stat .v{font-family:var(--font-head);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat .v.na{font-size:17px;color:var(--muted)}
+.stat .pill{align-self:flex-start}
+
+.callout{border:1px solid var(--sin-dot);border-radius:12px;padding:12px 14px;background:var(--sin-bg);display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.callout ul{margin:0;padding-left:18px}
+.falta-tag{font-family:var(--font-mono);font-size:12.5px;font-weight:500}
+
+.inds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.ind{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ind .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.ind .nm{font-weight:600}
+.ind .val{font-family:var(--font-head);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.ind .val.na{font-size:17px;color:var(--muted)}
+dl.src{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13.5px}
+dl.src dt{color:var(--muted);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+dl.src dd{margin:0;overflow-wrap:anywhere}
+.mono{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.warn{font-size:13px;color:var(--amar);background:var(--amar-bg);padding:6px 8px;border-radius:6px}
+
+blockquote{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--line)}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.quotes{display:flex;flex-direction:column;gap:14px}
+table.data{width:100%;border-collapse:collapse;font-size:14.5px}
+.tw{overflow-x:auto}
+table.data th,table.data td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data th{font-weight:500;color:var(--muted);width:42%;font-size:13.5px}
+table.data.cols th{width:auto}
+table.data td{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.miss{color:var(--sin);font-weight:600}
+.detail-body{display:flex;flex-direction:column;gap:18px}
+.detail-body h4{margin:0;font-family:var(--font-head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+details{background:var(--surface-2);border-radius:12px}
+.settings details{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+details>summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px}
+details>.body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.settings{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.settings>h3{font-size:14px;color:var(--muted)}
+.rtext{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.rtext p{display:flex;flex-direction:column;gap:2px}
+.rtext ul{margin:0;padding-left:18px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+input[type=text],textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+textarea{min-height:76px;resize:vertical}
+.form .wide{grid-column:1 / -1}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px 10px;align-items:center;font-size:14px}
+.rules label{flex-direction:row;color:var(--ink);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.btn{font:inherit;font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.empty{padding:24px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px}
+
+/* guía */
+.scrim{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;justify-content:flex-end;align-items:flex-start;
+  padding:calc(env(safe-area-inset-top,0px) + 64px) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.scrim[hidden]{display:none}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);width:min(540px,100%);max-height:100%;overflow:auto;padding:20px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.guide .gh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.guide h2{font-size:21px;font-weight:700}
+.guide .gs{font-size:14px;color:var(--muted)}
+.x{font:inherit;font-size:20px;line-height:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;flex:none}
+.guide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.guide ol li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;counter-increment:s}
+.guide ol li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:14px}
+.guide ol b{display:block}
+.guide ol span{font-size:14.5px;color:var(--muted)}
+.legend{gap:10px}
+.legend .it{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:var(--muted)}
+.legend .it .pill{justify-self:start}
+@media (max-width:480px){.legend .it{grid-template-columns:minmax(0,1fr)}}
+.gsec{display:flex;flex-direction:column;gap:8px}
+.gsec p{font-size:14.5px}
+.gsec ul{margin:0;padding-left:20px;font-size:14.5px;display:flex;flex-direction:column;gap:4px}
+.gh3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.tech-head,.filter{transition:background .12s,border-color .12s}}
+@media (max-width:520px){.topbar h1{font-size:18px}.hero h2{font-size:22px}.guide-btn{padding:8px 13px 8px 8px}}
+</style>
+
+<header class="topbar">
+  <div class="in">
+    <h1>Fichas de revisión de tecnologías</h1>
+    <button class="guide-btn" id="guide-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Abrir la guía de navegación"><span class="q" aria-hidden="true">?</span>Guía de navegación</button>
+  </div>
+</header>
+
+<div class="scrim" id="guide" hidden>
+  <div class="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="gh">
+      <div><h2 id="guide-title">Guía de navegación</h2><p class="gs">Fichas de revisión de tecnologías</p></div>
+      <button class="x" id="guide-close" type="button" aria-label="Cerrar la guía">×</button>
+    </div>
+    <section class="gsec"><h3 class="gh3">Para qué sirve</h3>
+      <p>Esta plataforma ordena las tecnologías contratadas por la organización y genera una ficha de revisión por cada una. Su propósito es apoyar a la dirección del área de Tecnología a decidir en cuáles concentrar su revisión. La ficha presenta evidencia y opciones; la decisión corresponde a quien revisa.</p></section>
+    <section class="gsec"><h3 class="gh3">Qué datos se muestran</h3>
+      <ul>
+        <li><b>Identificación:</b> categoría y área responsable.</li>
+        <li><b>Indicadores:</b> utilización de licencias (usuarios activos entre licencias contratadas), incidentes de los últimos 90 días y días para la renovación.</li>
+        <li><b>Costos informativos:</b> costo por usuario activo y costo asociado a licencias sin uso. No determinan el estado.</li>
+        <li><b>Evidencia:</b> función declarada y observaciones del equipo, citadas sin modificar.</li>
+        <li><b>Datos faltantes:</b> se marcan como «Falta» y no se estiman.</li>
+      </ul>
+      <p class="note-small">Los datos provienen de la tabla del portafolio de tecnologías cargada en la página.</p></section>
+    <section class="gsec"><h3 class="gh3">Cómo utilizarla</h3>
+      <ol>
+        <li><div><b>Consultar el resumen</b><span>Los botones superiores indican cuántas tecnologías hay en cada estado y permiten filtrar la lista.</span></div></li>
+        <li><div><b>Seleccionar una tecnología</b><span>Elija una tecnología en la lista de la izquierda y su ficha se abre a la derecha. La lista está ordenada por prioridad de revisión: atención, seguimiento y sin señales. Dentro de cada grupo aparece primero la renovación más próxima. En teléfono, la ficha aparece debajo de la lista.</span></div></li>
+        <li><div><b>Leer el motivo y las opciones</b><span>Cada ficha explica en lenguaje sencillo por qué tiene ese estado y propone opciones de siguiente paso.</span></div></li>
+        <li><div><b>Verificar la evidencia</b><span>La sección «Ver cálculos y evidencia» muestra la fórmula, la columna de origen de cada dato y lo que falta.</span></div></li>
+      </ol></section>
+    <section class="gsec legend"><h3 class="gh3">Cómo leer los estados</h3>
+      <div class="it"><span class="pill rojo"><i class="dot"></i>Atención</span><span>Se combinan señales que conviene revisar en primer lugar.</span></div>
+      <div class="it"><span class="pill amarillo"><i class="dot"></i>Seguimiento</span><span>Existe una señal o falta un dato clave. Se recomienda vigilarla.</span></div>
+      <div class="it"><span class="pill sin"><i class="dot"></i>Sin señales</span><span>No se activa ninguna regla. No implica que la tecnología esté en buen estado.</span></div>
+      <div class="it"><span class="pill azul"><i class="dot"></i>Revisar consolidación</span><span>Existe otra tecnología de la misma categoría. Se suma al estado.</span></div>
+    </section>
+    <div class="btns">
+      <button class="btn primary" type="button" data-go="list">Ir a la lista</button>
+      <button class="btn" type="button" data-go="rules">Ver las reglas</button>
+      <button class="btn" type="button" data-go="csv">Cargar otro CSV</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por estado"></div>
+
+  <div class="layout" id="list-anchor">
+    <ul class="list" id="list"></ul>
+    <main class="main" id="ficha" aria-live="polite"></main>
+  </div>
+
+  <section class="settings">
+    <h3>Ajustes</h3>
+    <details id="rules-box">
+      <summary>Reglas del semáforo</summary>
+      <div class="body">
+        <div class="rtext" id="rules-text"></div>
+        <h4 class="gh3">Umbrales editables</h4>
+        <div class="rules" id="rules"></div>
+        <div class="btns"><button class="btn" id="reset-rules" type="button">Restablecer borrador</button></div>
+      </div>
+    </details>
+    <details id="csv-box">
+      <summary>Cargar otro CSV</summary>
+      <div class="body">
+        <label for="csv-in">Pega aquí el CSV con las mismas columnas
+          <textarea id="csv-in" placeholder="Tecnología,Categoría,Área responsable,Costo mensual (MXN),…"></textarea>
+        </label>
+        <div class="btns">
+          <button class="btn primary" id="csv-load" type="button">Cargar</button>
+          <button class="btn" id="csv-reset" type="button">Volver a los 8 ejemplos</button>
+        </div>
+        <p class="note-small" id="csv-msg" role="status"></p>
+      </div>
+    </details>
+  </section>
+</div>
+
+<script>
+const CSV = `Tecnología,Categoría,Área responsable,Costo mensual (MXN),Licencias contratadas,Usuarios activos,Incidentes últimos 90 días,Días para renovación,Criticidad del proceso,Función declarada,Observaciones del equipo
+DataFlow,Automatización,Operaciones,4500,120,24,2,25,Media,Automatizar flujos internos,Varias áreas dejaron de usar algunas funciones después de una migración.
+CobraYa,Facturación,Finanzas,6800,15,14,5,180,Alta,Emitir facturas y dar seguimiento a pagos,Se cae en los días de cierre de mes y soporte tarda en responder.
+TaskFlow,Gestión de proyectos,Operaciones,1800,30,26,0,90,Media,Organizar proyectos y asignar tareas,Funciona bien para el día a día.
+WorkBoard,Gestión de proyectos,Marketing,2100,25,18,1,60,Baja,Planear tareas y campañas,A algunas personas les gustaría usar la misma herramienta que Operaciones.
+Planify,Gestión de proyectos,Producto,1500,20,17,0,150,Media,Gestionar las actividades del equipo,Sin comentarios.
+Conecta RH,Recursos Humanos,Recursos Humanos,3200,80,71,1,200,Alta,"Nómina, vacaciones y expedientes",Sin comentarios.
+Pulso,Analítica,Dirección,2900,10,3,0,45,Baja,Tableros de ventas para Dirección,La abrimos solo en la junta trimestral.
+Atiende,Atención a clientes,Servicio a clientes,Sin dato,40,Sin dato,1,20,Alta,Responder solicitudes de clientes,Cambiamos de plan hace poco y todavía no hay reporte de uso.`;
+
+const FIELD = {nombre:'Tecnología',categoria:'Categoría',area:'Área responsable',costo:'Costo mensual (MXN)',lic:'Licencias contratadas',
+  act:'Usuarios activos',inc:'Incidentes últimos 90 días',dias:'Días para renovación',crit:'Criticidad del proceso',
+  funcion:'Función declarada',obs:'Observaciones del equipo'};
+const KEYMAP = [['tecnolog','nombre'],['categor','categoria'],['area','area'],['costo','costo'],['licencias','lic'],['usuarios','act'],
+  ['incidentes','inc'],['dias','dias'],['criticidad','crit'],['funcion','funcion'],['observ','obs']];
+const NUMERIC = ['costo','lic','act','inc','dias'];
+const BLOCKS = {costo:'costo por usuario activo y costo asociado a licencias sin uso',lic:'uso de licencias y costo asociado a licencias sin uso',
+  act:'uso de licencias y costo por usuario activo',inc:'el indicador de incidentes',dias:'el indicador de renovación',
+  crit:'el contexto de criticidad (y la condición de incidentes altos con criticidad Alta)',funcion:'la comparación de funciones declaradas',obs:'la cita de las observaciones del equipo',
+  categoria:'la etiqueta de consolidación',area:'saber con quién validar la ficha'};
+const DEFAULT_RULES = {usoBaja:50, usoMedia:75, incAlto:3, incSeg:2, renCercana:60};
+
+const state = {rules:{...DEFAULT_RULES}, techs:[], open:null, filter:'todas', calcOpen:false, editOpen:false, nextId:1};
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const isMissing = s => { if (s == null) return true; const x = norm(s); return x === '' || /^(sin dato|sin datos|n\/d|n\/a|na|nd|-|—|s\/d)$/.test(x); };
+const num = s => { if (isMissing(s)) return null; const v = parseFloat(String(s).replace(/[$,\s%]/g,'')); return Number.isFinite(v) ? v : null; };
+const nf = (v,d=0) => v.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money = v => '$' + nf(v, Number.isInteger(v) ? 0 : 2) + ' MXN';
+
+function parseCSV(text){
+  const rows=[]; let row=[], cur='', q=false;
+  for (let i=0;i<text.length;i++){
+    const c=text[i];
+    if (q){ if (c==='"'){ if (text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if (c==='"') q=true;
+    else if (c===','){ row.push(cur); cur=''; }
+    else if (c==='\n'||c==='\r'){ if (c==='\r'&&text[i+1]==='\n') i++; row.push(cur); cur=''; if (row.some(x=>x.trim()!=='')) rows.push(row); row=[]; }
+    else cur+=c;
+  }
+  row.push(cur); if (row.some(x=>x.trim()!=='')) rows.push(row);
+  return rows;
+}
+
+function loadCSV(text){
+  const rows = parseCSV(text);
+  if (rows.length < 2) return {ok:false, msg:'No encontré filas de datos. Revisa que el CSV tenga encabezado y al menos una fila.'};
+  const head = rows[0].map(norm), idx = {};
+  KEYMAP.forEach(([p,k]) => { idx[k] = head.findIndex(h => h.startsWith(p)); });
+  if (idx.nombre < 0) return {ok:false, msg:'No encontré la columna «Tecnología» en el encabezado.'};
+  const techs = rows.slice(1).map(r => ({id:state.nextId++, raw:Object.fromEntries(Object.keys(FIELD).map(k => [k, idx[k]>=0 ? (r[idx[k]] ?? '').trim() : '']))}));
+  const absent = Object.keys(FIELD).filter(k => idx[k] < 0).map(k => FIELD[k]);
+  state.techs = techs; state.filter = 'todas'; state.editOpen = false;
+  state.open = analyzed()[0]?.t.id ?? null;
+  return {ok:true, msg:`Se cargaron ${techs.length} tecnologías.` + (absent.length ? ` Columnas no encontradas (quedan como «Falta»): ${absent.join(', ')}.` : '')};
+}
+
+/* ---------- análisis de una tecnología ---------- */
+function analyze(t){
+  const r = t.raw, R = state.rules;
+  const v = {}; NUMERIC.forEach(k => v[k] = num(r[k]));
+  const nombre = isMissing(r.nombre) ? '(sin nombre)' : r.nombre;
+  const aArea = isMissing(r.area) ? 'al área responsable (dato faltante)' : 'a ' + r.area;
+  const conArea = isMissing(r.area) ? 'el área responsable (dato faltante)' : r.area;
+
+  const falta = [];
+  Object.keys(BLOCKS).forEach(k => {
+    if (isMissing(r[k])) falta.push({key:k,label:FIELD[k],why:'Falta',blocks:BLOCKS[k]});
+    else if (NUMERIC.includes(k) && v[k] == null) falta.push({key:k,label:FIELD[k],why:`No es un número («${r[k]}»)`,blocks:BLOCKS[k]});
+  });
+
+  // Utilización de licencias
+  const uso = {id:'uso', name:'Utilización de licencias', short:'Utilización', origin:`${FIELD.act} ÷ ${FIELD.lic}`,
+    rule:`Baja si < ${R.usoBaja} %; media si < ${R.usoMedia} %; normal si ≥ ${R.usoMedia} %`, level:null, value:null, pct:null};
+  const fu = []; if (v.lic==null) fu.push(FIELD.lic); if (v.act==null) fu.push(FIELD.act);
+  if (fu.length){ uso.calc='No calculable'; uso.falta=fu; }
+  else if (v.lic <= 0){ uso.calc=`${nf(v.act)} ÷ ${nf(v.lic)}: no se puede dividir entre 0`; uso.falta=[`${FIELD.lic} (vale 0)`]; }
+  else {
+    const p = v.act / v.lic * 100; uso.pct = p;
+    uso.value = nf(p,1) + ' %'; uso.calc = `${nf(v.act)} ÷ ${nf(v.lic)} = ${nf(p,1)} %`; uso.chip = `Utilización ${nf(p,0)} %`;
+    uso.level = p < R.usoBaja ? 'atencion' : p < R.usoMedia ? 'seguimiento' : 'sinsenal';
+    uso.hit = p < R.usoBaja ? `< ${R.usoBaja} % (utilización baja)` : p < R.usoMedia ? `< ${R.usoMedia} % (utilización media)` : `≥ ${R.usoMedia} % (normal)`;
+    if (v.act > v.lic) uso.note = `Usuarios activos (${nf(v.act)}) supera a las licencias contratadas (${nf(v.lic)}). Conviene confirmar ambos datos.`;
+  }
+
+  // Incidentes
+  const inc = {id:'inc', name:'Incidentes en 90 días', short:'Incidentes (90 días)', origin:FIELD.inc,
+    rule:`Alto si ≥ ${R.incAlto}; seguimiento si ≥ ${R.incSeg}; sin señal si menos`, level:null, value:null};
+  if (v.inc == null){ inc.calc='No calculable'; inc.falta=[FIELD.inc]; }
+  else {
+    inc.value = nf(v.inc); inc.calc = `Dato tal cual: ${nf(v.inc)}`; inc.chip = `${nf(v.inc)} incidente${v.inc===1?'':'s'}`;
+    inc.level = v.inc >= R.incAlto ? 'atencion' : v.inc >= R.incSeg ? 'seguimiento' : 'sinsenal';
+    inc.hit = v.inc >= R.incAlto ? `≥ ${R.incAlto} (incidentes altos)` : v.inc >= R.incSeg ? `≥ ${R.incSeg} (seguimiento)` : `< ${R.incSeg}`;
+  }
+
+  // Renovación
+  const ren = {id:'ren', name:'Renovación', short:'Renovación', origin:FIELD.dias,
+    rule:`Cercana si faltan ${R.renCercana} días o menos`, level:null, value:null};
+  if (v.dias == null){ ren.calc='No calculable'; ren.falta=[FIELD.dias]; }
+  else {
+    ren.value = `${nf(v.dias)} días`; ren.calc = `Dato tal cual: ${nf(v.dias)} días`; ren.chip = `Renueva en ${nf(v.dias)} d`;
+    ren.level = v.dias <= R.renCercana ? 'seguimiento' : 'sinsenal';
+    ren.hit = v.dias <= R.renCercana ? `≤ ${R.renCercana} días (renovación cercana)` : `> ${R.renCercana} días`;
+    if (v.dias < 0) ren.note = 'El dato es negativo: la fecha ya pasó o el dato es incorrecto.';
+  }
+
+  // Costos (informativos, no pintan color)
+  const cu = {id:'cu', name:'Costo por usuario activo', origin:`${FIELD.costo} ÷ ${FIELD.act}`, rule:'Sin regla: dato informativo', level:'info', value:null};
+  const fc = []; if (v.costo==null) fc.push(FIELD.costo); if (v.act==null) fc.push(FIELD.act);
+  if (fc.length){ cu.calc='No calculable'; cu.falta=fc; cu.level=null; }
+  else if (v.act <= 0){ cu.calc=`${money(v.costo)} ÷ 0 usuarios activos: no se puede dividir entre 0`; cu.value='Sin usuarios activos'; }
+  else { const x = v.costo / v.act; cu.value = money(Math.round(x*100)/100); cu.calc = `${money(v.costo)} ÷ ${nf(v.act)} = ${money(Math.round(x*100)/100)}`; }
+
+  const oc = {id:'oc', name:'Costo asociado a licencias sin uso', origin:`${FIELD.costo}, ${FIELD.lic}, ${FIELD.act}`,
+    rule:'Sin regla: dato informativo', level:'info', value:null};
+  const fo = []; if (v.costo==null) fo.push(FIELD.costo); if (v.lic==null) fo.push(FIELD.lic); if (v.act==null) fo.push(FIELD.act);
+  if (fo.length){ oc.calc='No calculable'; oc.falta=fo; oc.level=null; }
+  else if (v.lic <= 0){ oc.calc='Licencias contratadas vale 0: no se puede repartir el costo'; }
+  else if (v.act > v.lic){ oc.calc='No se calcula: usuarios activos supera a las licencias contratadas'; }
+  else {
+    const x = v.costo * (v.lic - v.act) / v.lic;
+    oc.value = money(Math.round(x*100)/100) + ' / mes';
+    oc.calc = `${money(v.costo)} × (${nf(v.lic)} − ${nf(v.act)}) ÷ ${nf(v.lic)} = ${money(Math.round(x*100)/100)}`;
+    oc.note = 'Supuesto: el costo mensual se reparte por igual entre las licencias contratadas. Confirmar con el contrato.';
+  }
+
+  const key = [uso, inc, ren];
+  const keyMiss = key.filter(k => !k.level);
+  const critAlta = norm(r.crit) === 'alta';
+  const incAlto = v.inc != null && v.inc >= R.incAlto;
+  const renCerca = v.dias != null && v.dias <= R.renCercana;
+  const usoBajo = uso.pct != null && uso.pct < R.usoBaja;
+
+  // 🔴 ATENCIÓN (motivos en lenguaje sencillo; los números van en los indicadores)
+  const A = [];
+  if (incAlto && critAlta) A.push('Muchos incidentes en los últimos 90 días en un proceso de criticidad Alta.');
+  if (incAlto && renCerca) A.push('Muchos incidentes en los últimos 90 días y la renovación está cerca.');
+  if (usoBajo && renCerca) A.push('Pocas licencias en uso y la renovación está cerca.');
+  // 🟡 SEGUIMIENTO
+  const S = [];
+  if (uso.pct != null && uso.pct < R.usoMedia) S.push(usoBajo ? 'Pocas licencias en uso.' : 'Uso de licencias por debajo de lo esperado.');
+  if (v.inc != null && v.inc >= R.incSeg) S.push(incAlto ? 'Muchos incidentes en los últimos 90 días.' : 'Hubo incidentes en los últimos 90 días.');
+  if (renCerca) S.push('La renovación está cerca.');
+  if (keyMiss.length) S.push(`Falta información clave: ${keyMiss.map(k=>k.name.toLowerCase()).join(', ')}.`);
+
+  let level, head, items, note = '';
+  if (A.length){
+    level = 'atencion'; head = 'Conviene revisarla primero.'; items = A;
+    if (keyMiss.length) note = `Además falta información: ${keyMiss.map(k=>k.name.toLowerCase()).join(', ')}.`;
+  } else if (S.length){
+    level = 'seguimiento'; head = 'Vale la pena darle seguimiento.'; items = S;
+    if (usoBajo || incAlto) note = 'Hay una señal alta, pero sin renovación cercana ni criticidad Alta, por eso queda en Seguimiento.';
+  } else {
+    level = 'sinsenal'; head = 'Con estos datos no hay alertas.'; items = [];
+    note = 'Esto no significa que esté bien, solo que no hay señal con los datos disponibles.';
+  }
+  const reason = [head, items.join(' '), note].filter(Boolean).join(' ');
+
+  // 🔵 Consolidación
+  const others = isMissing(r.categoria) ? [] : state.techs.filter(x => x.id!==t.id && norm(x.raw.categoria)===norm(r.categoria));
+  const consol = others.length > 0;
+
+  // Siguiente paso: opciones para valorar
+  const steps = [];
+  const faltaKeys = falta.filter(f => NUMERIC.includes(f.key));
+  if (faltaKeys.length){
+    steps.push(level==='atencion'
+      ? `Faltan datos (${faltaKeys.map(f=>f.label).join(', ')}). Considerar pedirlos ${aArea} para completar la revisión.`
+      : `Considerar pedir ${aArea} los datos que faltan (${faltaKeys.map(f=>f.label).join(', ')}). Sin ellos no se puede calificar ${nombre} por completo.`);
+  }
+  if (renCerca) steps.push(`La renovación es en ${nf(v.dias)} días. Considerar si la revisión debe ocurrir antes de esa fecha${faltaKeys.length ? ' y si hay tiempo de conseguir los datos que faltan' : ''}.`);
+  if (uso.pct != null && uso.pct < R.usoMedia){
+    const unused = v.lic - v.act;
+    steps.push(`Considerar revisar con ${conArea} por qué ${nf(v.act)} de ${nf(v.lic)} licencias están activas` + (unused>0 ? ` (${nf(unused)} sin uso)` : '') + '. La observación del equipo está citada en la evidencia.');
+  }
+  if (v.inc != null && v.inc >= R.incSeg){
+    const c = isMissing(r.crit) ? '' : ` El campo Criticidad del proceso indica «${r.crit}».`;
+    steps.push(`Considerar revisar los ${nf(v.inc)} incidentes de los últimos 90 días.${c}`);
+  }
+  if (consol) steps.push(`Revisar consolidación: hay ${others.length} tecnología${others.length>1?'s':''} más de la categoría «${r.categoria}» (${others.map(o=>o.raw.nombre).join(', ')}). Considerar revisarlas juntas con la tabla de funciones declaradas. Esta ficha no concluye si alguna es innecesaria.`);
+  if (level==='sinsenal') steps.unshift('Con los datos recibidos y las reglas, no se activa ninguna señal de salud. Considerar dejarla para una revisión posterior; la decisión es de Laura.');
+
+  return {t, nombre, v, falta, inds:{uso,inc,ren,cu,oc}, key, level, head, items, note, reason, steps, others, consol};
+}
+
+/* ---------- orden y vistas ---------- */
+const RANK = {atencion:0, seguimiento:1, sinsenal:2};
+const LABEL = {atencion:'Atención', seguimiento:'Seguimiento', sinsenal:'Sin señales'};
+const CLS = {atencion:'rojo', seguimiento:'amarillo', sinsenal:'sin', consol:'azul', info:'info'};
+const pill = (lvl, text) => `<span class="pill ${CLS[lvl]}"><i class="dot"></i>${esc(text ?? LABEL[lvl])}</span>`;
+const IND_LABEL = {atencion:'Señal alta', seguimiento:'Señal media', sinsenal:'Sin señal'};
+
+function analyzed(){
+  return state.techs.map(analyze).sort((a,b) => RANK[a.level]-RANK[b.level]
+    || (a.v.dias ?? 1e9) - (b.v.dias ?? 1e9) || a.nombre.localeCompare(b.nombre,'es'));
+}
+const matches = a => state.filter==='todas' || (state.filter==='consol' ? a.consol : a.level===state.filter);
+
+function renderFilters(all){
+  const c = {todas:all.length, atencion:0, seguimiento:0, sinsenal:0, consol:0};
+  all.forEach(a => { c[a.level]++; if (a.consol) c.consol++; });
+  const defs = [['todas','Todas','todas'],['atencion','Atención','rojo'],['seguimiento','Seguimiento','amarillo'],['sinsenal','Sin señales','sin'],['consol','Consolidación','azul']];
+  $('filters').innerHTML = defs.map(([k,l,m]) => `<button class="filter" type="button" data-f="${k}" aria-pressed="${state.filter===k}"><i class="mark ${m}"></i>${l} <span class="n">${c[k]}</span></button>`).join('');
+}
+
+function indCard(k){
+  const lvl = !k.level ? pill('sinsenal','Sin dato') : k.level==='info' ? pill('info','Informativo') : pill(k.level, IND_LABEL[k.level]);
+  const val = k.value ? `<div class="val">${esc(k.value)}</div>` : `<div class="val na">${k.falta ? 'Falta' : 'No calculable'}</div>`;
+  let rows = `<dt>Cálculo</dt><dd class="mono">${esc(k.calc)}</dd><dt>Origen</dt><dd>Columna(s): ${esc(k.origin)}</dd><dt>Regla</dt><dd>${esc(k.rule)}${k.hit ? `. Aquí: ${esc(k.hit)}` : ''}</dd>`;
+  if (k.falta) rows += `<dt>Falta</dt><dd><span class="falta-tag">${esc(k.falta.join(', '))}</span></dd>`;
+  return `<div class="ind"><div class="row"><span class="nm">${esc(k.name)}</span>${lvl}</div>${val}<dl class="src">${rows}</dl>${k.note ? `<p class="warn">${esc(k.note)}</p>` : ''}</div>`;
+}
+
+function statTile(k){
+  const lvl = !k.level ? pill('sinsenal','Sin dato') : pill(k.level, IND_LABEL[k.level]);
+  const v = k.value ? `<div class="v">${esc(k.value)}</div>` : `<div class="v na">Falta</div>`;
+  return `<div class="stat"><span class="lb">${esc(k.short)}</span>${v}${lvl}</div>`;
+}
+
+function panelHTML(a){
+  const r = a.t.raw;
+  const val = k => isMissing(r[k]) ? '<span class="miss">Falta</span>' : esc(r[k]);
+  const quote = (k, label) => isMissing(r[k])
+    ? `<blockquote><p class="miss">Falta</p><cite>Columna «${label}»: no llegó el dato.</cite></blockquote>`
+    : `<blockquote><p>«${esc(r[k])}»</p><cite>Columna «${label}», fila ${esc(a.nombre)}</cite></blockquote>`;
+  const faltaBox = a.falta.length ? `<div class="callout"><b>Datos que faltan</b><ul>${a.falta.map(f =>
+    `<li><span class="falta-tag">${esc(f.label)}</span>: ${esc(f.why)}. Afecta: ${esc(f.blocks)}.</li>`).join('')}</ul></div>` : '';
+  const rowsData = Object.keys(FIELD).map(k => `<tr><th scope="row">${FIELD[k]}</th><td>${val(k)}</td></tr>`).join('');
+  const fn = o => isMissing(o.funcion) ? '<span class="miss">Falta</span>' : esc(o.funcion);
+  const ctx = a.consol
+    ? `<p>Comparte la categoría «${esc(r.categoria)}» (columna Categoría) con otras del portafolio. La regla pide además que las funciones sean parecidas, y eso lo valora Laura con la tabla. También aplica si las observaciones piden usar la herramienta de otra área.</p>
+       <div class="tw"><table class="data cols"><thead><tr><th>Tecnología</th><th>Área responsable</th><th>Función declarada</th></tr></thead><tbody>
+       ${[a.t].concat(a.others).map(o => `<tr><td><b>${esc(isMissing(o.raw.nombre)?'(sin nombre)':o.raw.nombre)}</b></td><td>${isMissing(o.raw.area)?'<span class="miss">Falta</span>':esc(o.raw.area)}</td><td>${fn(o.raw)}</td></tr>`).join('')}
+       </tbody></table></div>`
+    : '<p>No hay otras tecnologías de la misma categoría en este portafolio, así que no aplica la etiqueta de consolidación.</p>';
+
+  return `<div class="panel" id="p-${a.t.id}">
+    <div class="why"><p class="head">${esc(a.head)}</p>
+      ${a.items.length ? `<ul>${a.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
+      ${a.note ? `<p class="nt">${esc(a.note)}</p>` : ''}</div>
+    <div class="stats">${[a.inds.uso,a.inds.inc,a.inds.ren].map(statTile).join('')}</div>
+    ${faltaBox}
+    <div class="block"><h3>Siguiente paso: opciones para valorar</h3>
+      <ul class="steps">${a.steps.length ? a.steps.map(s => `<li>${esc(s)}</li>`).join('') : '<li>No hay opciones que sugerir con los datos recibidos.</li>'}</ul>
+      <p class="note-small">Son opciones, no decisiones. La ficha no recomienda cancelar, conservar ni consolidar.</p></div>
+    <details id="calc-box" ${state.calcOpen ? 'open' : ''}><summary>Ver cálculos y evidencia</summary>
+      <div class="body detail-body">
+        <h4>Cómo se calculó cada indicador</h4>
+        <p class="note-small">Cada indicador muestra su señal por separado. El estado combina las señales según las reglas.</p>
+        <div class="inds">${[a.inds.uso,a.inds.inc,a.inds.ren,a.inds.cu,a.inds.oc].map(indCard).join('')}</div>
+        <h4>Evidencia citada</h4>
+        <div class="quotes">${quote('funcion','Función declarada')}${quote('obs','Observaciones del equipo')}</div>
+        <p class="note-small">Las citas se copian tal cual. La ficha no las interpreta ni les asigna color.</p>
+        <h4>Contexto y consolidación</h4>
+        <p>Criticidad del proceso (columna Criticidad del proceso): <b>${val('crit')}</b>. Solo cuenta en la condición de incidentes altos con criticidad Alta.</p>
+        ${ctx}
+        <h4>Datos recibidos</h4>
+        <div class="tw"><table class="data"><tbody>${rowsData}</tbody></table></div>
+      </div></details>
+    <details id="edit-box" ${state.editOpen ? 'open' : ''}><summary>Editar los datos de esta tecnología</summary>
+      <div class="body"><p class="note-small">Deja un campo vacío o escribe «Sin dato» para ver cómo se comporta la ficha cuando falta información. Los cambios solo viven en esta página.</p>
+      <div class="form">${Object.keys(FIELD).map(k => {
+        const wide = (k==='funcion'||k==='obs') ? ' class="wide"' : '';
+        const input = k==='obs' ? `<textarea id="f-${k}" data-k="${k}">${esc(r[k])}</textarea>`
+          : `<input type="text" id="f-${k}" data-k="${k}" value="${esc(r[k])}" ${NUMERIC.includes(k)?'inputmode="decimal"':''} autocomplete="off">`;
+        return `<label${wide} for="f-${k}">${FIELD[k]}${input}</label>`;
+      }).join('')}</div>
+      <div class="btns"><button class="btn primary" id="add" type="button">Agregar tecnología en blanco</button>
+      <button class="btn" id="del" type="button">Quitar esta tecnología de la lista</button></div></div></details>
+  </div>`;
+}
+
+function itemHTML(a){
+  const chips = a.key.filter(k => k.level==='atencion' || k.level==='seguimiento').map(k => k.chip);
+  if (a.key.some(k => !k.level)) chips.push('falta dato');
+  const r = a.t.raw;
+  return `<li><button class="item" type="button" data-id="${a.t.id}" aria-current="${a.t.id===state.open}">
+    <span class="nm">${esc(a.nombre)}</span><span class="pills">${pill(a.level)}</span>
+    <span class="ar">${esc(isMissing(r.categoria)?'Categoría: falta':r.categoria)} · ${esc(isMissing(r.area)?'Área: falta':r.area)}</span>
+    <span class="chips">${esc(chips.join(' · ') || 'Sin señales')}</span>
+    ${a.consol ? `<span class="chips">${pill('consol','Revisar consolidación')}</span>` : ''}</button></li>`;
+}
+
+function fichaHTML(a){
+  const r = a.t.raw;
+  return `<section class="fcard"><div class="fhead"><div><h2>${esc(a.nombre)}</h2>
+    <p class="meta">${esc(isMissing(r.categoria)?'Categoría: falta':r.categoria)} · Área responsable: ${esc(isMissing(r.area)?'falta':r.area)}</p></div>
+    <div class="pills">${pill(a.level)}${a.consol ? pill('consol','Revisar consolidación') : ''}</div></div>${panelHTML(a)}</section>`;
+}
+
+function renderList(all){
+  const shown = all.filter(matches);
+  $('list').innerHTML = shown.length ? shown.map(itemHTML).join('') : '<li class="empty">Ninguna tecnología en este grupo.</li>';
+  const cur = all.find(a => a.t.id===state.open);
+  $('ficha').innerHTML = cur ? fichaHTML(cur) : '<div class="empty">Seleccione una tecnología de la lista.</div>';
+}
+
+function renderRules(){
+  const R = state.rules;
+  const defs = [['usoBaja','Utilización baja: menor a (%)'],['usoMedia','Utilización media: menor a (%)'],
+    ['incAlto','Incidentes altos en 90 días: desde'],['incSeg','Incidentes para seguimiento: desde'],['renCercana','Renovación cercana: días o menos']];
+  $('rules').innerHTML = defs.map(([k,l]) => `<label for="r-${k}">${l}</label><input type="text" id="r-${k}" data-r="${k}" inputmode="decimal" value="${R[k]}">`).join('');
+}
+
+function renderRulesText(){
+  const R = state.rules;
+  $('rules-text').innerHTML = `
+    <p><b>🔴 ATENCIÓN si:</b></p>
+    <ul><li>incidentes ≥ ${R.incAlto} en 90 días Y criticidad Alta,</li><li>O incidentes ≥ ${R.incAlto} Y renovación en ${R.renCercana} días o menos,</li><li>O utilización &lt; ${R.usoBaja} % Y renovación en ${R.renCercana} días o menos.</li></ul>
+    <p><b>🟡 SEGUIMIENTO si</b> no cumple Atención y:</p>
+    <ul><li>utilización &lt; ${R.usoMedia} %,</li><li>O incidentes ≥ ${R.incSeg},</li><li>O renovación en ${R.renCercana} días o menos,</li><li>O falta algún dato clave (usuarios activos, licencias, incidentes o días para renovación).</li></ul>
+    <p><b>🔵 REVISAR CONSOLIDACIÓN si:</b> hay otra tecnología de la misma categoría Y funciones parecidas, O las observaciones piden usar la herramienta de otra área. La ficha detecta la categoría; el parecido de funciones y la lectura de observaciones los valora Laura. Se suma al estado.</p>
+    <p><b>⚪ SIN SEÑALES si:</b> no se cumple ninguna de las anteriores y están todos los datos clave.</p>
+    <p class="note-small">Una señal alta sola (utilización baja o incidentes altos) sin renovación cercana ni criticidad Alta queda en Seguimiento. El costo no pinta color.</p>`;
+}
+
+function render(){
+  const all = analyzed();
+  if (state.open != null && !state.techs.some(t => t.id===state.open)) state.open = null;
+  if (state.open == null) state.open = (all.find(matches) || all[0])?.t.id ?? null;
+  renderFilters(all); renderList(all); renderRulesText();
+}
+function refresh(){ // al escribir en un campo: recalcula sin perder el foco
+  const active = document.activeElement && document.activeElement.id;
+  const sel = document.activeElement && document.activeElement.selectionStart;
+  render();
+  if (active && active.startsWith('f-') && $(active)){ $(active).focus(); try{ $(active).setSelectionRange(sel,sel); }catch(e){} }
+}
+
+/* ---------- guía ---------- */
+function openGuide(){ $('guide').hidden = false; $('guide-btn').setAttribute('aria-expanded','true'); $('guide-close').focus(); }
+function closeGuide(back = true){ $('guide').hidden = true; $('guide-btn').setAttribute('aria-expanded','false'); if (back) $('guide-btn').focus(); }
+function goTo(where){
+  closeGuide(false);
+  const el = where==='list' ? $('list-anchor') : where==='rules' ? $('rules-box') : $('csv-box');
+  if (where!=='list') el.open = true;
+  el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('#guide-btn')) return openGuide();
+  if (t.id==='guide-close' || t.id==='guide') return closeGuide();
+  const go = t.closest('[data-go]'); if (go) return goTo(go.dataset.go);
+  const f = t.closest('.filter'); if (f){ state.filter = f.dataset.f; state.open = analyzed().find(matches)?.t.id ?? null; state.editOpen = false; return render(); }
+  const item = t.closest('.item');
+  if (item){
+    state.open = Number(item.dataset.id); state.editOpen = false; render();
+    if (matchMedia('(max-width:880px)').matches) $('ficha').scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  if (t.id==='add'){
+    const n = {id:state.nextId++, raw:Object.fromEntries(Object.keys(FIELD).map(k => [k,'']))}; n.raw.nombre='Nueva tecnología';
+    state.techs.push(n); state.filter='todas'; state.open = n.id; state.editOpen = true; render(); $('f-nombre').focus(); $('f-nombre').select();
+  }
+  if (t.id==='del'){
+    state.techs = state.techs.filter(x => x.id!==state.open);
+    state.open = analyzed()[0]?.t.id ?? null; state.editOpen = false; render();
+  }
+  if (t.id==='reset-rules'){ state.rules = {...DEFAULT_RULES}; renderRules(); render(); }
+  if (t.id==='csv-load'){ const res = loadCSV($('csv-in').value); $('csv-msg').textContent = res.msg; if (res.ok) render(); }
+  if (t.id==='csv-reset'){ const res = loadCSV(CSV); $('csv-msg').textContent = res.msg; render(); }
+});
+document.addEventListener('keydown', e => {
+  if ($('guide').hidden) return;
+  if (e.key==='Escape') return closeGuide();
+  if (e.key==='Tab'){ // el foco se queda dentro de la guía
+    const f = [...$('guide').querySelectorAll('button')]; const first = f[0], last = f[f.length-1];
+    if (e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+document.addEventListener('toggle', e => {
+  if (e.target.id==='calc-box') state.calcOpen = e.target.open;
+  if (e.target.id==='edit-box') state.editOpen = e.target.open;
+}, true);
+document.addEventListener('input', e => {
+  const k = e.target.dataset?.k, rk = e.target.dataset?.r;
+  if (k){ const t = state.techs.find(x => x.id===state.open); if (t){ t.raw[k] = e.target.value; refresh(); } }
+  if (rk){ const x = parseFloat(String(e.target.value).replace(',','.')); if (Number.isFinite(x)){ state.rules[rk] = x; refresh(); } }
+});
+
+loadCSV(CSV); renderRules(); render();
+</script>
+
+</body></html>
